@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Polyglot — interpretación simultánea</title>
+<meta name="description" content="Interpretación simultánea local y multi-canal. El audio no sale de tu equipo.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>Polyglot</h1>
+      <p class="tagline" data-i18n="tagline">Interpretación simultánea</p>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <span class="status" id="status" data-state="idle">
+      <i aria-hidden="true"></i><span id="status-text" data-i18n="status.idle">En espera</span>
+    </span>
+    <div class="seg" role="group" data-i18n-aria="uiLang">
+      <button type="button" data-ui-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-ui-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel" aria-labelledby="h-setup">
+    <h2 id="h-setup" data-i18n="setup.title">Mesa de interpretación</h2>
+
+    <div class="field">
+      <label for="floor" data-i18n="setup.floor">Idioma de sala</label>
+      <select id="floor"></select>
+      <p class="hint" data-i18n="setup.floorHint">El idioma que habla el ponente.</p>
+    </div>
+
+    <div class="channels" id="channels"></div>
+    <p class="hint" data-i18n="setup.channelHint">Hasta tres canales a la vez. El canal marcado es el que suena.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-io">
+    <h2 id="h-io" data-i18n="io.title">Señal</h2>
+
+    <div class="grid">
+      <div class="field">
+        <label for="source" data-i18n="io.source">Entrada</label>
+        <select id="source">
+          <option value="mic" data-i18n="io.mic">Micrófono</option>
+          <option value="system" data-i18n="io.system">Audio del sistema o pestaña</option>
+          <option value="file" data-i18n="io.file">Archivo de audio</option>
+        </select>
+      </div>
+
+      <div class="field" id="field-mic">
+        <label for="input-device" data-i18n="io.inputDevice">Dispositivo de entrada</label>
+        <select id="input-device"></select>
+      </div>
+
+      <div class="field">
+        <label for="output-device" data-i18n="io.outputDevice">Dispositivo de salida</label>
+        <select id="output-device"></select>
+      </div>
+
+      <div class="field">
+        <label for="tts" data-i18n="io.voice">Voz</label>
+        <select id="tts">
+          <option value="browser" data-i18n="io.voiceBrowser">Voz del navegador</option>
+          <option value="kokoro" data-i18n="io.voiceKokoro">Kokoro-82M</option>
+        </select>
+      </div>
+
+      <div class="field" id="field-file" hidden>
+        <label for="file" data-i18n="io.filePick">Archivo</label>
+        <input type="file" id="file" accept="audio/*">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="toggle" class="primary" data-on="false">
+        <span data-i18n="io.start">Iniciar</span>
+      </button>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <span class="latency" id="latency" hidden></span>
+    </div>
+
+    <p class="hint" id="io-hint" data-i18n="io.hintMic"></p>
+  </section>
+
+  <section class="panel wide" aria-labelledby="h-live">
+    <div class="live-head">
+      <h2 id="h-live" data-i18n="live.title">En vivo</h2>
+      <span class="badge" id="active-badge"></span>
+    </div>
+
+    <div class="columns">
+      <h3 data-i18n="live.original">Original</h3>
+      <h3 data-i18n="live.translation">Traducción</h3>
+    </div>
+
+    <div class="lines" id="lines" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+    <p class="empty" id="empty" data-i18n="live.empty">Pulsa «Iniciar» y habla: aquí aparecerá el texto en vivo.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span data-i18n="foot.privacy">Se procesa en tu equipo. No se guarda el audio.</span>
+  <span class="profile" id="profile"></span>
+</footer>
+
+<audio id="player" hidden></audio>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Dependencias de Polyglot. Motor sin torch: CTranslate2 puro, para caber en 8 GB.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+faster-whisper>=1.1
+ctranslate2>=4.5
+sentencepiece>=0.2
+tokenizers>=0.20
+transformers>=4.46
+numpy>=1.26
+python-multipart>=0.0.9
+huggingface_hub>=0.26

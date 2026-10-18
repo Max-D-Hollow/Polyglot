@@ -1,0 +1,103 @@
+# ─────────────────────────────────────────────────────────────
+#  Polyglot — .gitignore
+#  Nada sensible debe llegar al repositorio.
+# ─────────────────────────────────────────────────────────────
+
+# ── Entornos y dependencias ──────────────────────────────────
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ── Modelos (nunca al repo: son GB y algunos tienen licencias) ─
+models/
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.msgpack
+*.model
+*.nemo
+
+# ── Secretos y configuración local ───────────────────────────
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+token.json
+*cookies*.txt
+.netrc
+
+# ── Datos de usuario: audio, transcripciones, perfiles de voz ─
+recordings/
+captures/
+voices/
+profiles/
+sessions/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.webm
+*.aiff
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ── Base de datos local ──────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Cachés ───────────────────────────────────────────────────
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hf/
+huggingface/
+.npm/
+.uv/
+
+# ── Sistema operativo ────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ── Editores / IDE ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Túneles y temporales ─────────────────────────────────────
+*.pid
+*.sock
+cloudflared/
+ngrok.yml
